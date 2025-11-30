@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess The Number Game</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffb347, #ff5e62);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .game-box {
+        background: #ffffff;
+        padding: 30px;
+        width: 350px;
+        border-radius: 18px;
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        animation: fadeIn 0.7s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        font-size: 22px;
+        color: #222;
+        font-weight: 600;
+      }
+
+      p {
+        color: #333;
+        font-size: 14px;
+      }
+
+      input {
+        padding: 12px;
+        width: 85%;
+        margin-top: 15px;
+        border-radius: 8px;
+        font-size: 16px;
+        border: 2px solid #dadada;
+        outline: none;
+        transition: 0.3s ease;
+      }
+
+      input:focus {
+        border-color: #ff5e62;
+        box-shadow: 0px 0px 6px rgba(255, 94, 98, 0.5);
+      }
+
+      button {
+        padding: 12px 25px;
+        margin-top: 18px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        background: #ff5e62;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ff4148;
+      }
+
+      #message {
+        margin-top: 15px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game-box">
+      <h2>Guess The Number (1-100)</h2>
+      <p>Try to guess the number in 3 attempts</p>
+      <input type="number" id="guessinput" placeholder="Enter your guess" />
+      <br />
+      <button id="submit" onClick="checkGuess()">Submit</button>
+      <p id="message"></p>
+      <p id="tries"></p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

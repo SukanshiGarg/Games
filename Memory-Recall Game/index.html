@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+        }
+
+        .container{
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            width: 380px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadein 1s ease-in-out;
+        }
+
+        @keyframes fadein{
+            from{ opacity: 0; transform: scale(0.9);}
+            to{ opacity: 1; transform: scale(1);}
+        }
+
+        #numberBox{
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.2);
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.3);
+        }
+
+        #inputBox{
+            padding: 12px;
+            font-size: 20px;
+            width: 90%;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #startBtn{
+            margin-top: 25px;
+            padding: 12px 25px;
+            font-size: 20px;
+            background: #ffcf33;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        #startBtn:hover{
+            transform: scale(1.07);
+            background: #ffe680;
+        }
+
+        #scoreBox{
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            text-shadow: 0 0 5px black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 style="margin-bottom:20px">Memory-Game</h1>
+        <div id="numberBox">Click Start</div>
+        <input type="text" id="inputBox" placeholder="Type the number" disabled>
+        <br>
+        <button id="startBtn">START</button>
+        <div id="scoreBox"></div>
+
+        
+    </div>
+
+<script>
+    const numberBox = document.getElementById("numberBox");
+    const inputBox = document.getElementById("inputBox");
+    const startBtn = document.getElementById("startBtn");
+    const scoreBox = document.getElementById("scoreBox");
+
+    let actualNumber = "";
+    let score = 0;
+    let round = 0;
+    const totalRounds = 5;
+
+    function startGame(){
+        score = 0;
+        round = 0;
+        scoreBox.textContent = "";
+        startBtn.blur();
+        nextRound();
+    }
+
+    function nextRound(){
+        if(round >= totalRounds){
+            endGame();
+            return;
+        }
+
+        round++;
+
+        actualNumber = Math.floor(1000 + Math.random() * 9000).toString();
+
+        numberBox.textContent = actualNumber;
+        inputBox.value = "";
+        inputBox.disabled = true;
+
+        setTimeout(() => {
+            numberBox.textContent = "Now type it!";
+            inputBox.disabled = false;
+            inputBox.focus();
+        }, 3000);
+    }
+
+    inputBox.addEventListener("keydown", function(e) {
+        if(e.key === "Enter"){
+            checkAnswer();
+        }
+    });
+
+    function checkAnswer(){
+        const userAnswer = inputBox.value.trim();
+
+        if(userAnswer === actualNumber){
+            score++;
+        }
+
+        nextRound();
+    }
+
+    function endGame(){
+        numberBox.textContent = "GAME OVER 🎉";
+        startBtn.textContent = "RESTART";
+
+        const accuracy = ((score / totalRounds) * 100).toFixed(2);
+
+        scoreBox.textContent = `Score: ${score}/${totalRounds} • Accuracy: ${accuracy}%`;
+    }
+
+    startBtn.addEventListener("click", startGame);
+</script>
+
+</body>
+</html>
